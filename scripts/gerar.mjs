@@ -153,7 +153,6 @@ function visual() {
   salvar('botao-linkedin', botao('LinkedIn', 'linkedin', 142));
   salvar('botao-whatsapp', botao('WhatsApp', 'whatsapp', 152));
   salvar('botao-email', botao('E-mail', 'mail', 124));
-  salvar('botao-portfolio', botao('Portfólio', 'globe', 142));
   salvar('tec-frontend', pilha('Front-end', 'layout-panel-top', [['HTML5', 'html5'], ['CSS3', 'css3'], ['JavaScript', 'javascript'], ['React', 'react']], 'Também: Vite e React Router'));
   salvar('tec-backend', pilha('Back-end', 'server', [['Node.js', 'nodedotjs'], ['TypeScript', 'typescript'], ['Deno', 'deno'], ['Supabase', 'supabase']], 'Autenticação e Edge Functions'));
   salvar('tec-banco', pilha('Banco de Dados', 'database', [['PostgreSQL', 'postgresql'], ['SQL', 'database'], ['Supabase', 'supabase'], ['RLS', 'shield-check']], 'Migrations e regras de acesso por linha'));

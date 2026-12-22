@@ -8,6 +8,8 @@
 </p>
 
 <a href="https://www.linkedin.com/in/bruno-vitancourt-160b5932a/"><img src="assets/botao-linkedin.svg" height="46" alt="LinkedIn"></a>
+<a href="https://wa.me/5554993515225"><img src="assets/botao-whatsapp.svg" height="46" alt="WhatsApp"></a>
+<a href="mailto:vitancourtbruno991@gmail.com"><img src="assets/botao-email.svg" height="46" alt="E-mail"></a>
 
 </div>
 
