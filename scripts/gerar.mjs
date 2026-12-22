@@ -24,10 +24,16 @@ const DEFS = `<linearGradient id="verde" x1="0" y1="0" x2="0" y2="1"><stop stop-
 <linearGradient id="prata" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF"/><stop offset=".6" stop-color="#D3D6DC"/><stop offset="1" stop-color="#F2F3F5"/></linearGradient>
 <linearGradient id="canto" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12D873"/><stop offset="1" stop-color="#043D22"/></linearGradient>`;
 
+// Animações automáticas (o GitHub não permite hover dentro de imagens).
+const ANIMACAO = `.luz{fill:none;stroke:#EFFFF6;stroke-linecap:round;stroke-dasharray:7 93;animation:correr 6s linear infinite}@keyframes correr{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.entra{animation:entra .9s cubic-bezier(.2,.8,.2,1) backwards}@keyframes entra{from{opacity:0;transform:var(--de,translateY(14px))}}
+.acende{opacity:0;animation:acende 6s ease-in-out infinite}@keyframes acende{0%,22%,100%{opacity:0}9%{opacity:1}}`;
+const luz = (d, larg, atraso = 0, dur = 6) => `<path class="luz" pathLength="100" stroke-width="${larg}" style="animation-delay:${atraso}s;animation-duration:${dur}s" d="${d}"/>`;
+
 function svg(w, h, alt, corpo, { defs = '', css = '' } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">
 <title>${esc(alt)}</title>
-<defs>${DEFS}${defs}<style>@font-face{font-family:Sora;font-weight:100 800;src:url(data:font/woff2;base64,${fonte}) format("woff2")}text{font-family:Sora,"Segoe UI",Helvetica,Arial,sans-serif}${css}</style></defs>
+<defs>${DEFS}${defs}<style>@font-face{font-family:Sora;font-weight:100 800;src:url(data:font/woff2;base64,${fonte}) format("woff2")}text{font-family:Sora,"Segoe UI",Helvetica,Arial,sans-serif}${ANIMACAO}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}.luz,.brilho{opacity:0}}</style></defs>
 ${corpo}
 </svg>`;
 }
@@ -40,21 +46,24 @@ const icone = (n, x, y, tam, cor) => {
 const painel = (w, h) => `<rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="14" fill="${C.painel}" stroke="${C.borda}" stroke-width="1.5"/>`;
 
 // ---------- Marca: o "V" da imagem de referência ----------
-const marca = `<path fill="url(#prata)" d="M887 139H1040C1072 139 1092 152 1112 176L1340 453H1185C1156 453 1138 442 1121 421Z"/>
-<path fill="none" stroke="${C.neon}" stroke-width="3" stroke-linecap="round" filter="url(#brilho)" d="M1000 275L1100 396"/>
-<path fill="url(#verde)" d="M1148 183C1158 169 1169 161 1187 161H1257C1274 161 1284 166 1293 177L1311 197L1233 286Z"/>
-<path fill="url(#verde)" d="M1244 302L1396 134C1411 118 1427 112 1448 112H1586L1327 405Z"/>`;
+const marca = `<path class="entra" style="--de:translate(-70px,-84px)" fill="url(#prata)" d="M887 139H1040C1072 139 1092 152 1112 176L1340 453H1185C1156 453 1138 442 1121 421Z"/>
+<path class="entra" style="animation-delay:.7s;--de:none" fill="none" stroke="${C.neon}" stroke-width="3" stroke-linecap="round" filter="url(#brilho)" d="M1000 275L1100 396"/>
+<path class="entra" style="animation-delay:.45s;--de:translate(0,-60px)" fill="url(#verde)" d="M1148 183C1158 169 1169 161 1187 161H1257C1274 161 1284 166 1293 177L1311 197L1233 286Z"/>
+<path class="entra" style="animation-delay:.25s;--de:translate(74px,-84px)" fill="url(#verde)" d="M1244 302L1396 134C1411 118 1427 112 1448 112H1586L1327 405Z"/>
+<g clip-path="url(#formaV)"><path class="brilho" fill="url(#reflexo)" d="M640 80H760L620 480H500Z"/></g>`;
 const pontos = (x0, y0, cols, lins, dx, dy) => {
   let s = '';
   for (let l = 0; l < lins; l++) for (let c = 0; c < cols; c++) s += `<circle cx="${x0 + c * dx}" cy="${y0 + l * dy}" r="1.9" opacity="${(0.85 - c * 0.1).toFixed(2)}"/>`;
   return `<g fill="${C.esmeralda}">${s}</g>`;
 };
-const defsBanner = `<filter id="brilho" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+const defsBanner = `<clipPath id="formaV"><path d="M887 139H1040C1072 139 1092 152 1112 176L1340 453H1185C1156 453 1138 442 1121 421ZM1148 183C1158 169 1169 161 1187 161H1257C1274 161 1284 166 1293 177L1311 197L1233 286ZM1244 302L1396 134C1411 118 1427 112 1448 112H1586L1327 405Z"/></clipPath>
+<linearGradient id="reflexo"><stop stop-color="#FFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+<filter id="brilho" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <linearGradient id="linha"><stop stop-color="${C.neon}" stop-opacity="0"/><stop offset=".6" stop-color="${C.neon}"/><stop offset="1" stop-color="${C.esmeralda}" stop-opacity=".25"/></linearGradient>
 <linearGradient id="linhaInv"><stop stop-color="${C.esmeralda}" stop-opacity=".2"/><stop offset=".45" stop-color="${C.neon}"/><stop offset="1" stop-color="${C.neon}" stop-opacity="0"/></linearGradient>
 <radialGradient id="aura"><stop stop-color="#0B7A47" stop-opacity=".38"/><stop offset="1" stop-color="#0B7A47" stop-opacity="0"/></radialGradient>
 <radialGradient id="flash"><stop stop-color="#E9FFF3"/><stop offset=".25" stop-color="${C.neon}" stop-opacity=".8"/><stop offset="1" stop-color="${C.neon}" stop-opacity="0"/></radialGradient>`;
-const cssBanner = `.flash{animation:p 5s ease-in-out infinite}@keyframes p{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.flash{animation:none}}`;
+const cssBanner = `.brilho{animation:reflexo 7s ease-in-out 1.6s infinite}@keyframes reflexo{0%{transform:translateX(0)}28%,100%{transform:translateX(1120px)}}.flash{animation:p 5s ease-in-out infinite}@keyframes p{50%{opacity:.45}}`;
 
 function banner() {
   const corpo = `<clipPath id="q"><rect width="1600" height="595" rx="22"/></clipPath><g clip-path="url(#q)">
@@ -75,10 +84,11 @@ ${pontos(1478, 336, 5, 5, 23, 23)}
 <path fill="none" stroke="url(#linha)" stroke-width="3" d="M1108 595L1184 520C1202 503 1218 498 1240 498H1492"/>
 <ellipse class="flash" cx="1385" cy="498" rx="100" ry="9" fill="url(#flash)"/>
 <path fill="url(#canto)" d="M1392 595L1510 478C1527 461 1541 456 1562 456H1600V595Z"/>
+${luz('M150 145H383C408 145 426 138 442 122L570 0', 3, 1)}${luz('M0 320H40C64 320 78 328 92 342L166 416C186 436 204 445 234 445H480', 3, 2.5)}${luz('M1108 595L1184 520C1202 503 1218 498 1240 498H1492', 3, 0)}
 ${marca}
-${t(222, 262, 'BRUNO', 86, 800, C.branco, 'letter-spacing="-1"')}
-${t(222, 344, 'VITANCOURT', 86, 800, C.branco, 'letter-spacing="-1"')}
-${t(226, 394, 'Dev Front-End em formação', 31, 600, C.neon)}
+${t(222, 262, 'BRUNO', 86, 800, C.branco, 'class="entra" style="animation-delay:.3s" letter-spacing="-1"')}
+${t(222, 344, 'VITANCOURT', 86, 800, C.branco, 'class="entra" style="animation-delay:.45s" letter-spacing="-1"')}
+${t(226, 394, 'Dev Front-End em formação', 31, 600, C.neon, 'class="entra" style="animation-delay:.65s"')}
 </g>`;
   return svg(1600, 595, 'Bruno Vitancourt, dev front-end em formação', corpo, { defs: defsBanner, css: cssBanner });
 }
@@ -90,10 +100,11 @@ function bannerMobile() {
 <path fill="url(#canto)" d="M620 760L710 670C726 654 740 649 760 649H800V760Z"/>
 <path fill="none" stroke="url(#linha)" stroke-width="3" d="M330 760L386 704C402 688 418 683 440 683H697"/>
 <ellipse class="flash" cx="590" cy="683" rx="90" ry="9" fill="url(#flash)"/>
+${luz('M330 760L386 704C402 688 418 683 440 683H697', 3, 0)}${luz('M0 160H60C85 160 102 152 118 136L254 0', 3, 2)}
 <g transform="translate(-520 -10) scale(.745)">${marca}</g>
-${t(400, 460, 'BRUNO', 88, 800, C.branco, 'text-anchor="middle" letter-spacing="-1"')}
-${t(400, 546, 'VITANCOURT', 88, 800, C.branco, 'text-anchor="middle" letter-spacing="-1"')}
-${t(400, 612, 'Dev Front-End em formação', 41, 600, C.neon, 'text-anchor="middle"')}
+${t(400, 460, 'BRUNO', 88, 800, C.branco, 'class="entra" style="animation-delay:0.3s" text-anchor="middle" letter-spacing="-1"')}
+${t(400, 546, 'VITANCOURT', 88, 800, C.branco, 'class="entra" style="animation-delay:0.45s" text-anchor="middle" letter-spacing="-1"')}
+${t(400, 612, 'Dev Front-End em formação', 41, 600, C.neon, 'class="entra" style="animation-delay:0.65s" text-anchor="middle"')}
 </g>`;
   return svg(800, 760, 'Bruno Vitancourt, dev front-end em formação', corpo.replace('translate(-520 -10)', 'translate(-521 -20)'), { defs: defsBanner, css: cssBanner });
 }
@@ -107,7 +118,7 @@ ${t(74, 31.500, texto, 20, 700, C.branco)}`);
 
 // ---------- Botões ----------
 function botao(texto, ic, w) {
-  return svg(w, 46, texto, `<rect x="1" y="1" width="${w - 2}" height="44" rx="11" fill="${C.fundo}" stroke="${C.neon}" stroke-width="1.500"/>
+  return svg(w, 46, texto, `<rect x="1" y="1" width="${w - 2}" height="44" rx="11" fill="${C.fundo}" stroke="${C.neon}" stroke-width="1.500"/><rect class="luz" pathLength="100" x="1" y="1" width="${w - 2}" height="44" rx="11" stroke-width="2" style="stroke-dasharray:14 86;animation-duration:4s"/>
 ${icone(ic, 18, 13, 20, C.neon)}${t(50, 28.500, texto, 15, 600, C.branco)}`);
 }
 
@@ -116,7 +127,7 @@ function pilha(nome, ic, itens, rodape) {
   const L = 88;
   const tiles = itens.map(([rot, i], k) => {
     const x = 18 + k * (L + 4);
-    return `<rect x="${x}" y="70" width="${L}" height="88" rx="10" fill="${C.fundo}"/>${icone(i, x + L / 2 - 16, 84, 32, C.neon)}${t(x + L / 2, 144, rot, 12, 600, C.branco, 'text-anchor="middle"')}`;
+    return `<rect x="${x}" y="70" width="${L}" height="88" rx="10" fill="${C.fundo}"/><rect class="acende" style="animation-delay:${(k * 0.45).toFixed(2)}s" x="${x + 1}" y="71" width="${L - 2}" height="86" rx="9" fill="#0A3B26" fill-opacity=".55" stroke="${C.neon}" stroke-width="1.500"/>${icone(i, x + L / 2 - 16, 84, 32, C.neon)}${t(x + L / 2, 144, rot, 12, 600, C.branco, 'text-anchor="middle"')}`;
   }).join('');
   return svg(400, 214, `${nome}: ${itens.map((i) => i[0]).join(', ')}. ${rodape}`, `${painel(400, 206)}
 ${icone(ic, 20, 23, 24, C.esmeralda)}${t(56, 42, nome, 19, 700, C.branco)}${tiles}${t(20, 186, rodape, 13, 400, C.texto)}`);
@@ -129,13 +140,13 @@ function projeto({ nome, sit, linhas, linhasM, tec, img }) {
   const recorte = 'M474 0H816V232H640C626 232 616 227 607 216L456 24C446 10 456 0 474 0Z';
   const d = svg(816, 232, alt, `<clipPath id="c"><rect x="1" y="1" width="814" height="230" rx="14"/></clipPath><clipPath id="f"><path d="${recorte}"/></clipPath>
 ${painel(816, 232)}<g clip-path="url(#c)"><g clip-path="url(#f)"><image href="${foto}" x="450" y="-6" width="366" height="244" preserveAspectRatio="xMidYMid slice"/></g>
-<path d="${recorte}" fill="none" stroke="${C.esmeralda}" stroke-width="3"/></g>
+<path d="${recorte}" fill="none" stroke="${C.esmeralda}" stroke-width="3"/>${luz("M458 26L607 216C616 227 626 232 640 232H816", 4, 0, 5)}</g>
 ${t(28, 50, nome, 24, 700, C.branco)}${t(28, 78, sit, 13, 600, C.neon)}
 ${linhas.map((l, i) => t(28, 114 + i * 23, l, 14.500, 400, C.texto)).join('')}
 ${t(28, 206, tec, 13, 600, C.esmeralda)}<rect x=".75" y=".75" width="814.500" height="230.500" rx="14" fill="none" stroke="${C.borda}" stroke-width="1.500"/>`);
   const m = svg(400, 420, alt, `<clipPath id="c"><rect x="1" y="1" width="398" height="418" rx="14"/></clipPath><clipPath id="f"><path d="M0 0H400V150L352 196C343 205 334 208 322 208H0Z"/></clipPath>
 ${painel(400, 420)}<g clip-path="url(#c)"><g clip-path="url(#f)"><image href="${foto}" x="0" y="0" width="400" height="267"/></g>
-<path d="M400 150L352 196C343 205 334 208 322 208H0" fill="none" stroke="${C.esmeralda}" stroke-width="3"/></g>
+<path d="M400 150L352 196C343 205 334 208 322 208H0" fill="none" stroke="${C.esmeralda}" stroke-width="3"/>${luz("M400 150L352 196C343 205 334 208 322 208H0", 4, 0, 5)}</g>
 ${t(22, 250, nome, 23, 700, C.branco)}${t(22, 277, sit, 14, 600, C.neon)}
 ${linhasM.map((l, i) => t(22, 310 + i * 23, l, 15, 400, C.texto)).join('')}
 ${t(22, 398, tec, 13.500, 600, C.esmeralda)}<rect x=".75" y=".75" width="398.500" height="418.500" rx="14" fill="none" stroke="${C.borda}" stroke-width="1.500"/>`);
@@ -197,7 +208,9 @@ function grafico(semanas, total, w, passo, alt) {
   semanas.forEach((sem, i) => {
     const x = x0 + i * passo, mes = +sem.contributionDays[0].date.slice(5, 7) - 1;
     if (mes !== ultimo) { if (x - ultX > 28 && x < w - 40) { s += t(x.toFixed(1), y0 - 9, meses[mes], 11.500, 400, C.texto); ultX = x; } ultimo = mes; }
+    s += `<g class="entra" style="animation-delay:${(i * 0.025).toFixed(3)}s">`;
     for (const d of sem.contributionDays) s += `<rect x="${x.toFixed(1)}" y="${(y0 + d.weekday * passo).toFixed(1)}" width="${cel.toFixed(1)}" height="${cel.toFixed(1)}" rx="2.500" fill="${rampa[nivel[d.contributionLevel]]}"/>`;
+    s += '</g>';
   });
   const yl = y0 + 7 * passo + 20, h = Math.round(yl + 14);
   const leg = w - x0 - 5 * 15 - 36;
