@@ -2,7 +2,7 @@
 
 <p>
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/banner-mobile.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/caramuji-regular/caramuji-regular/main/assets/banner-mobile.svg">
   <img src="assets/banner.svg" width="100%" alt="Bruno Vitancourt, dev front-end em formação">
 </picture>
 </p>
@@ -34,11 +34,11 @@ Crio projetos web e exploro UI/UX Design, JavaScript e tecnologias web modernas.
 
 <div align="center">
 
-<a href="https://github.com/caramuji-regular/Farias-Tele-entrega"><picture><source media="(max-width: 600px)" srcset="assets/projeto-farias-mobile.svg"><img src="assets/projeto-farias.svg" width="816" alt="Farias Tele Rações: loja virtual com painel administrativo, em React, Vite e Supabase"></picture></a>
+<a href="https://github.com/caramuji-regular/Farias-Tele-entrega"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/caramuji-regular/caramuji-regular/main/assets/projeto-farias-mobile.svg"><img src="assets/projeto-farias.svg" width="816" alt="Farias Tele Rações: loja virtual com painel administrativo, em React, Vite e Supabase"></picture></a>
 
-<a href="https://github.com/caramuji-regular/insanity.store"><picture><source media="(max-width: 600px)" srcset="assets/projeto-insanity-store-mobile.svg"><img src="assets/projeto-insanity-store.svg" width="816" alt="Insanity Store: e-commerce em desenvolvimento, em React, Vite e Supabase"></picture></a>
+<a href="https://github.com/caramuji-regular/insanity.store"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/caramuji-regular/caramuji-regular/main/assets/projeto-insanity-store-mobile.svg"><img src="assets/projeto-insanity-store.svg" width="816" alt="Insanity Store: e-commerce em desenvolvimento, em React, Vite e Supabase"></picture></a>
 
-<a href="https://github.com/CT-FINGER-TEAM/CT-Finger"><picture><source media="(max-width: 600px)" srcset="assets/projeto-ct-finger-mobile.svg"><img src="assets/projeto-ct-finger.svg" width="816" alt="CT Finger Team: site institucional de academia de lutas, em HTML, CSS e JavaScript"></picture></a>
+<a href="https://github.com/CT-FINGER-TEAM/CT-Finger"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/caramuji-regular/caramuji-regular/main/assets/projeto-ct-finger-mobile.svg"><img src="assets/projeto-ct-finger.svg" width="816" alt="CT Finger Team: site institucional de academia de lutas, em HTML, CSS e JavaScript"></picture></a>
 
 </div>
 
@@ -50,7 +50,7 @@ Crio projetos web e exploro UI/UX Design, JavaScript e tecnologias web modernas.
 <img src="assets/linguagens.svg" width="406" alt="Linguagens mais usadas nos repositórios públicos">
 
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/contribuicoes-mobile.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/caramuji-regular/caramuji-regular/main/assets/contribuicoes-mobile.svg">
   <img src="assets/contribuicoes.svg" width="816" alt="Gráfico de contribuições no GitHub">
 </picture>
 
