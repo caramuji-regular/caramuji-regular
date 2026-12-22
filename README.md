@@ -5,6 +5,8 @@
   <img src="assets/banner.svg" width="100%" alt="Bruno Vitancourt, dev front-end em formação">
 </picture>
 
+<br>
+
 <a href="https://www.linkedin.com/in/bruno-vitancourt-160b5932a/"><img src="assets/botao-linkedin.svg" height="46" alt="LinkedIn"></a>
 
 </div>
